@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Résultat — Segmentation Bancaire</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ═══════════════════════════════════════════
+       Design System (same tokens)
+       ═══════════════════════════════════════════ */
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #1e293b;
+            --border: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent: #6366f1;
+            --accent-light: #818cf8;
+            --accent-glow: rgba(99, 102, 241, 0.25);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --transition: 0.2s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* ── Header ── */
+        .header {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 1.5rem 2rem;
+        }
+
+        .header-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .header-logo {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+
+        .header h1 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .header p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* ── Container ── */
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1.5rem 3rem;
+        }
+
+        /* ── Segment Hero Card ── */
+        .segment-hero {
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .segment-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .segment-hero>* {
+            position: relative;
+            z-index: 1;
+        }
+
+        .segment-icon {
+            font-size: 3.5rem;
+            margin-bottom: 0.75rem;
+            display: block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .segment-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .segment-name {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.25rem;
+        }
+
+        .sous-segment {
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+        }
+
+        .segment-badge {
+            display: inline-block;
+            margin-top: 1.25rem;
+            padding: 0.4rem 1.25rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            border: 1px solid;
+        }
+
+        .segment-description {
+            margin-top: 1.5rem;
+            padding: 1.25rem 1.5rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 0.875rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            text-align: left;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .segment-description .desc-title {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        /* ── Section Card ── */
+        .section-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent-light);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 3px;
+            height: 14px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        /* ── Data Grid ── */
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.25rem;
+        }
+
+        .data-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .data-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .data-value {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .data-value.number {
+            font-variant-numeric: tabular-nums;
+            font-weight: 600;
+        }
+
+        .data-value.highlight {
+            color: var(--accent-light);
+            font-weight: 600;
+        }
+
+        /* ── Action Bar ── */
+        .action-bar {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            border-radius: var(--radius-sm);
+            padding: 0.75rem 2rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: transform var(--transition), box-shadow var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px var(--accent-glow);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--text-muted);
+            color: var(--text-primary);
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 640px) {
+            .data-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .container {
+                padding: 0 1rem 2rem;
+            }
+
+            .section-card {
+                padding: 1.25rem;
+            }
+
+            .segment-name {
+                font-size: 1.5rem;
+            }
+
+            .action-bar {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="header-logo">🏦</div>
+            <div>
+                <h1>Résultat de la Simulation</h1>
+                <p>Segmentation générée par le moteur de règles</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- ════════════════════════════════════════
+         Segment Hero
+         ════════════════════════════════════════ -->
+        <div class="segment-hero"
+            style="background: linear-gradient(135deg, var(--bg-card), color-mix(in srgb, <%= resultat.couleur %> 10%, var(--bg-primary)));">
+            <span class="segment-icon">
+                <%= resultat.icone %>
+            </span>
+            <div class="segment-label">Segment attribué</div>
+            <div class="segment-name" style="color: <%= resultat.couleur %>;">
+                <%= resultat.segment %>
+            </div>
+            <div class="sous-segment">
+                <%= resultat.sousSegment %>
+            </div>
+            <span class="segment-badge"
+                style="color: <%= resultat.couleur %>; border-color: <%= resultat.couleur %>30; background: <%= resultat.couleur %>10;">
+                <%= resultat.segment %> — <%= resultat.sousSegment %>
+            </span>
+
+            <div class="segment-description">
+                <div class="desc-title">📝 Descriptif du profil</div>
+                <%= resultat.description %>
+            </div>
+        </div>
+
+        <!-- ════════════════════════════════════════
+         Récapitulatif : Identification
+         ════════════════════════════════════════ -->
+        <div class="section-card">
+            <div class="section-title">Identification du Client</div>
+            <div class="data-grid">
+                <div class="data-item">
+                    <span class="data-label">Type de client</span>
+                    <span class="data-value highlight">
+                        <%= data.typeClient %>
+                    </span>
+                </div>
+                <div class="data-item">
+                    <span class="data-label">Statut de résidence</span>
+                    <span class="data-value">
+                        <%= data.statutResidence %>
+                    </span>
+                </div>
+                <div class="data-item">
+                    <span class="data-label">Âge</span>
+                    <span class="data-value number">
+                        <%= data.age %> ans
+                    </span>
+                </div>
+                <div class="data-item">
+                    <span class="data-label">Catégorie client</span>
+                    <span class="data-value">
+                        <%= data.categorieClient %>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ════════════════════════════════════════
+         Récapitulatif : Activité
+         ════════════════════════════════════════ -->
+        <div class="section-card">
+            <div class="section-title">Activité Professionnelle</div>
+            <div class="data-grid">
+                <div class="data-item">
+                    <span class="data-label">Secteur d'activité</span>
+                    <span class="data-value">
+                        <%= data.secteurActivite %>
+                    </span>
+                </div>
+                <div class="data-item">
+                    <span class="data-label">Profession</span>
+                    <span class="data-value">
+                        <%= data.profession %>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ════════════════════════════════════════
+         Récapitulatif : Financier
+         ════════════════════════════════════════ -->
+        <div class="section-card">
+            <div class="section-title">Données Financières</div>
+            <div class="data-grid">
+                <div class="data-item">
+                    <span class="data-label">Revenus (MMM)</span>
+                    <span class="data-value number">
+                        <%= data.revenus %> mD
+                    </span>
+                </div>
+                <div class="data-item">
+                    <span class="data-label">Total Avoirs (VRD)</span>
+                    <span class="data-value number">
+                        <%= data.avoirs %> mD
+                    </span>
+                </div>
+
+                <% if (data.typeClient==='Professionnel' || data.typeClient==='Personne Morale' ) { %>
+                    <div class="data-item">
+                        <span class="data-label">Chiffre d'affaires</span>
+                        <span class="data-value number highlight">
+                            <%= data.chiffreAffaires %> mD
+                        </span>
+                    </div>
+                    <div class="data-item">
+                        <span class="data-label">Engagements bancaires</span>
+                        <span class="data-value number">
+                            <%= data.engagements %> mD
+                        </span>
+                    </div>
+                    <% } %>
+            </div>
+        </div>
+
+        <!-- ════════════════════════════════════════
+         Actions
+         ════════════════════════════════════════ -->
+        <div class="action-bar">
+            <a href="/" class="btn btn-primary">🔄 &nbsp;Nouvelle simulation</a>
+            <button class="btn btn-outline" onclick="window.print()">🖨️ &nbsp;Imprimer</button>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

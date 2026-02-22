@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulateur de Segmentation Bancaire</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ═══════════════════════════════════════════
+       Design System
+       ═══════════════════════════════════════════ */
+    :root {
+      --bg-primary: #0f172a;
+      --bg-secondary: #1e293b;
+      --bg-card: #1e293b;
+      --bg-input: #0f172a;
+      --border: #334155;
+      --border-focus: #6366f1;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #6366f1;
+      --accent-light: #818cf8;
+      --accent-glow: rgba(99, 102, 241, 0.25);
+      --success: #059669;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --transition: 0.2s ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* ── Header ── */
+    .header {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 2rem;
+    }
+    .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .header-logo {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+    .header h1 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .header p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ── Container ── */
+    .container {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1.5rem 3rem;
+    }
+
+    /* ── Section Cards ── */
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      transition: border-color var(--transition);
+    }
+    .section-card:hover {
+      border-color: var(--text-muted);
+    }
+    .section-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-light);
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .section-title::before {
+      content: '';
+      width: 3px;
+      height: 14px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    /* ── Form Grid ── */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+    .form-grid .full-width {
+      grid-column: 1 / -1;
+    }
+
+    /* ── Form Group ── */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .form-group label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+    .form-group label .required {
+      color: #ef4444;
+      margin-left: 2px;
+    }
+    .form-group .hint {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    /* ── Inputs ── */
+    input, select {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.9rem;
+      color: var(--text-primary);
+      font-size: 0.875rem;
+      font-family: inherit;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+      width: 100%;
+    }
+    input:focus, select:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+    input::placeholder {
+      color: var(--text-muted);
+    }
+    select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.75rem center;
+      padding-right: 2.5rem;
+    }
+    select option {
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+    }
+
+    /* ── Conditional Fields ── */
+    .conditional-fields {
+      display: none;
+      animation: slideIn 0.3s ease;
+    }
+    .conditional-fields.visible {
+      display: block;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Submit Button ── */
+    .submit-area {
+      margin-top: 2rem;
+      display: flex;
+      justify-content: center;
+    }
+    .btn-submit {
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: white;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 3rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition);
+      letter-spacing: 0.02em;
+    }
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px var(--accent-glow);
+    }
+    .btn-submit:active {
+      transform: translateY(0);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 640px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .header-inner { flex-direction: column; text-align: center; }
+      .container { padding: 0 1rem 2rem; }
+      .section-card { padding: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-logo">🏦</div>
+      <div>
+        <h1>Simulateur de Segmentation Bancaire</h1>
+        <p>Outil d'aide à la décision — Conseillers Clientèle</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Form -->
+  <div class="container">
+    <form action="/simulation" method="POST">
+
+      <!-- ════════════════════════════════════════
+           Section 1 : Identification Client
+           ════════════════════════════════════════ -->
+      <div class="section-card">
+        <div class="section-title">Identification du Client</div>
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label>Type de client <span class="required">*</span></label>
+            <select name="typeClient" id="typeClient" required>
+              <option value="" disabled selected>Sélectionner...</option>
+              <option value="Particulier">Particulier</option>
+              <option value="Professionnel">Professionnel</option>
+              <option value="Personne Morale">Personne Morale</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Statut de résidence <span class="required">*</span></label>
+            <select name="statutResidence" required>
+              <option value="" disabled selected>Sélectionner...</option>
+              <option value="Local">Local</option>
+              <option value="TRE">TRE (Tunisien Résident à l'Étranger)</option>
+              <option value="ENR">ENR (Étranger Non Résident)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Âge <span class="required">*</span></label>
+            <input type="number" name="age" min="18" max="120" placeholder="Ex: 35" required>
+          </div>
+
+          <div class="form-group">
+            <label>Catégorie client <span class="required">*</span></label>
+            <select name="categorieClient" required>
+              <option value="" disabled selected>Sélectionner...</option>
+              <option value="7000">7000</option>
+              <option value="7110">7110</option>
+              <option value="7150">7150</option>
+              <option value="6000">6000</option>
+              <option value="5100">5100</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- ════════════════════════════════════════
+           Section 2 : Activité Professionnelle
+           ════════════════════════════════════════ -->
+      <div class="section-card">
+        <div class="section-title">Activité Professionnelle</div>
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label>Secteur d'activité <span class="required">*</span></label>
+            <select name="secteurActivite" required>
+              <option value="" disabled selected>Sélectionner...</option>
+              <option value="62">62 — Programmation informatique</option>
+              <option value="65">65 — Assurance</option>
+              <option value="56">56 — Restauration</option>
+              <option value="58">58 — Édition</option>
+              <option value="Autre">Autre</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Profession <span class="required">*</span></label>
+            <select name="profession" required>
+              <option value="" disabled selected>Sélectionner...</option>
+              <option value="Étudiant">Étudiant</option>
+              <option value="Médecin">Médecin</option>
+              <option value="Ingénieur">Ingénieur</option>
+              <option value="Commerçant">Commerçant</option>
+              <option value="Fonctionnaire">Fonctionnaire</option>
+              <option value="Autre">Autre</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- ════════════════════════════════════════
+           Section 3 : Données Financières
+           ════════════════════════════════════════ -->
+      <div class="section-card">
+        <div class="section-title">Données Financières</div>
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label>Revenus mensuels (MMM) <span class="required">*</span></label>
+            <input type="number" name="revenus" step="0.01" min="0" placeholder="En mD (milliers de dinars)" required>
+            <span class="hint">Moyenne mensuelle des mouvements créditeurs</span>
+          </div>
+
+          <div class="form-group">
+            <label>Total Avoirs (VRD) <span class="required">*</span></label>
+            <input type="number" name="avoirs" step="0.01" min="0" placeholder="En mD (milliers de dinars)" required>
+            <span class="hint">Valeur résiduelle des dépôts</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ════════════════════════════════════════
+           Section 4 : Données Pro / Personne Morale
+           ════════════════════════════════════════ -->
+      <div class="section-card conditional-fields" id="proFields">
+        <div class="section-title">Données Entreprise / Professionnel</div>
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label>Chiffre d'affaires <span class="required">*</span></label>
+            <input type="number" name="chiffreAffaires" step="0.01" min="0" placeholder="En mD (milliers de dinars)" id="inputCA">
+            <span class="hint">Chiffre d'affaires annuel déclaré</span>
+          </div>
+
+          <div class="form-group">
+            <label>Total des engagements bancaires <span class="required">*</span></label>
+            <input type="number" name="engagements" step="0.01" min="0" placeholder="En mD (milliers de dinars)" id="inputEngagements">
+            <span class="hint">Encours total des crédits et lignes</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <div class="submit-area">
+        <button type="submit" class="btn-submit">🔍 &nbsp;Lancer la simulation</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       Client-side JS
+       ═══════════════════════════════════════════ -->
+  <script>
+    const typeClientSelect = document.getElementById('typeClient');
+    const proFields = document.getElementById('proFields');
+    const inputCA = document.getElementById('inputCA');
+    const inputEngagements = document.getElementById('inputEngagements');
+
+    typeClientSelect.addEventListener('change', function () {
+      const isPro = this.value === 'Professionnel' || this.value === 'Personne Morale';
+      proFields.classList.toggle('visible', isPro);
+
+      // Toggle required
+      inputCA.required = isPro;
+      inputEngagements.required = isPro;
+
+      if (!isPro) {
+        inputCA.value = '';
+        inputEngagements.value = '';
+      }
+    });
+  </script>
+
+</body>
+</html>
